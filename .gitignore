@@ -48,3 +48,14 @@ temp_check/
 
 # Paquetes finales generados localmente
 dist/
+
+# Híbrido Go/Rust: los contratos (vectores JSON) sí se versionan; los binarios compilados no
+!native/contracts/abi.json
+!native/contracts/vectors/*.json
+native/dist/
+native/rust/target/
+native/go/*.h
+*.node
+*.so
+*.dll
+*.dylib

@@ -1,0 +1,3704 @@
+{
+  "contract": "voiceCoinReward",
+  "abi": 1,
+  "domain": "elapsedSec: número finito (el puente lo limita a 0..31536000); activityMult y voiceCoinsPerMinute: número o NaN",
+  "nullMeans": "NaN (valor no finito: se usa el valor por defecto)",
+  "cases": [
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 0,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 5
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 5
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 30,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 9
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 9
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 19
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 19
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 19
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 19
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 19
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 19
+    },
+    {
+      "elapsedSec": 59,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 5
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 5
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 60,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 5
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 5
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 20
+    },
+    {
+      "elapsedSec": 61,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 7
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 7
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 15
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 15
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 3
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 4
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 90,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 7
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 2
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 6
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 7
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 50
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 50
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 15
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 5
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 12
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 15
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 100
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 100
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 25
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 200
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 200
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 25
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 200
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 200
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 10
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 25
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 200
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 200
+    },
+    {
+      "elapsedSec": 600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 45
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 15
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 37
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 45
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 300
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 300
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 90
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 30
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 75
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 90
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 600
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 600
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 180
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 60
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 150
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 180
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 1200
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 1200
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 180
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 60
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 150
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 180
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 1200
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 1200
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 180
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 60
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 150
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 180
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 1200
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 1200
+    },
+    {
+      "elapsedSec": 3600,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 1080
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 360
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 900
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1080
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 7200
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 7200
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 2160
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 720
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1800
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 2160
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 14400
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 14400
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 4320
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1440
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 3600
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 4320
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 28800
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 28800
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 4320
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1440
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 3600
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 4320
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 28800
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 28800
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 4320
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 1440
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 3600
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 4320
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 28800
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 28800
+    },
+    {
+      "elapsedSec": 86400,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 394200
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 131400
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 328500
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 394200
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 2628000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 2628000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 788400
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 262800
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 657000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 788400
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 5256000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 5256000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 1576800
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 525600
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1314000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1576800
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10512000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10512000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 1576800
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 525600
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1314000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1576800
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10512000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10512000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 1576800
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 525600
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 1314000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 1576800
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 10512000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 10512000
+    },
+    {
+      "elapsedSec": 31536000,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.25,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 0.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": 1.5,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": -1,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": null,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 0,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 1,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 2.5,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 3,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 20,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": 25,
+      "expected": 0
+    },
+    {
+      "elapsedSec": -5,
+      "activityMult": null,
+      "voiceCoinsPerMinute": -2,
+      "expected": 0
+    }
+  ]
+}

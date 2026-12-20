@@ -3,6 +3,8 @@ packages:
 
 allowBuilds:
   canvas: true
+  # koffi trae binarios precompilados por plataforma (@koromix/koffi-*); su script `install` solo compila desde el código fuente.
+  koffi: false
 
 # ws < 8.23.0 tiene un DoS por memoria (GHSA-37g9-w4hg-h9qr); llega como dependencia indirecta de discord.js.
 overrides:

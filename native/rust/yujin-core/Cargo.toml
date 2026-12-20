@@ -1,0 +1,12 @@
+[package]
+name = "yujin-core"
+description = "Núcleo puro de Yujin en Rust: matemáticas de economía sin dependencias de Node"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1"

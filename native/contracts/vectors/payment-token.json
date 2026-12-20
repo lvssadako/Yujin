@@ -1,0 +1,476 @@
+{
+  "contract": "paymentToken",
+  "abi": 1,
+  "domain": "secret: texto sin NUL; expiresAtMs: entero 0..9_999_999_999_999; now: entero >= 0; los valores de los vectores son ficticios",
+  "format": "<orderId>.<expMs>.<base64url(HMAC-SHA256(secret, \"pay:\" + orderId + \".\" + expMs))>",
+  "create": [
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1700000000,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1700000000.9Nnb3Dl0oCtZuHl6Uu8PXB6CjfYhWcoXNZcBnYMGurU",
+      "error": null
+    },
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1900000000000,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "error": null
+    },
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 9999999999999,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.9999999999999.a87WVvOtKae_ITLke3euYHO7GNyehzPpS4DDSp-vGLo",
+      "error": null
+    },
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 0,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.0.wjaQroRmLkYXiTScnghwwDnidZ-rfvTngN52QdyD9n4",
+      "error": null
+    },
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1700000000,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.1700000000.Fo_OQKekidrGaMwGTZIlVwsPktVCHX-bkr3XuwVf8Is",
+      "error": null
+    },
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1900000000000,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.1900000000000.BBSUmCHKdX8tkACq_P4YdCjedE273N6Cb8olVuejpGM",
+      "error": null
+    },
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 9999999999999,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.9999999999999.8qJYtCCrnRCgXGVuvNro8tNre1b66e-URzLiWh9zkqU",
+      "error": null
+    },
+    {
+      "label": "ascii",
+      "secret": "contract-test-secret-contract-test-secret",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 0,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.0.G9qdjvcrvt058gNVnBUTcaReGJe_-oRxMX3qf_Tqq3M",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1700000000,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1700000000.Uol40kLvmw0AxI0XQ9tITGTxqN0bdeNpRtDNpJnIhCU",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1900000000000,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.9XKKAOVz-9qmpZrwSNCOK-AW9kNTpAg0GR6ZUNmRrQo",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 9999999999999,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.9999999999999.60lbNwL9eKVpRmlc3qtc-onXRWGJ8MszSh8540RcFFY",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 0,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.0.9AXpb1LQzyhy9bKv0CAvwWE-26Kur6lzS0EFhPDRiyQ",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1700000000,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.1700000000.ag6BpVym65eo8k49QWOg5yTd0WpdJ9sOwZlBy_uuxY0",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1900000000000,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.1900000000000.X0mYf_BJtcYRzBX-8ed_WPlbA9t3Ez_MsBrq0bTbjuI",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 9999999999999,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.9999999999999.Jatrh6IwNN-6AC6HBLr0vxotDikvjURHQUmaICLN-Xo",
+      "error": null
+    },
+    {
+      "label": "ascii-32-exacto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 0,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.0.XR042dWf6gkdRHkadNFtsTVS-rB8b6BdGp3QKaiPVKY",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1700000000,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1700000000.yxf3RDAWvqumSZJsfmXrlOrxBOwsojjxAn4KWRvKfGk",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1900000000000,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.r56jTCXrbHU2VAV-QjZVEM3Piq_0cDBW3-k2YZ59fbw",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 9999999999999,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.9999999999999.1mUXFaZq1tB7fY-SOhzE0Zf_hyq44I6aXg9jd87SJls",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 0,
+      "expected": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.0.zjVOLAc9eTVZcIU9rkLFw9dVXyW6Wyx_wmIllXh9Le4",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1700000000,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.1700000000.eT7qaPL6cZUUvqveaSWAaOyDVpy07difi6R6Me2g8cs",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1900000000000,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.1900000000000.8fUKzJvicyJQUTVuwlEb0ZvdZkKmd0rNq2ZW0AGUpxU",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 9999999999999,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.9999999999999.kJoksULDl4StKYZpG6yrsF-Q51FTY1aFb0G5gzZneMw",
+      "error": null
+    },
+    {
+      "label": "no-ascii-utf8",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 0,
+      "expected": "ffffffff-ffff-4fff-8fff-ffffffffffff.0.6s3ag6Hl7hlyxISfkD4Rh0p7ql6P8rtmpQmBy-5Mf9Y",
+      "error": null
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1700000000,
+      "expected": null,
+      "error": "secret_too_short"
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 1900000000000,
+      "expected": null,
+      "error": "secret_too_short"
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 9999999999999,
+      "expected": null,
+      "error": "secret_too_short"
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+      "expiresAtMs": 0,
+      "expected": null,
+      "error": "secret_too_short"
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1700000000,
+      "expected": null,
+      "error": "secret_too_short"
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 1900000000000,
+      "expected": null,
+      "error": "secret_too_short"
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 9999999999999,
+      "expected": null,
+      "error": "secret_too_short"
+    },
+    {
+      "label": "demasiado-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+      "expiresAtMs": 0,
+      "expected": null,
+      "error": "secret_too_short"
+    }
+  ],
+  "verify": [
+    {
+      "label": "valido",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 1899999999999,
+      "expected": {
+        "ok": true,
+        "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d"
+      }
+    },
+    {
+      "label": "expira-en-el-instante",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 1900000000000,
+      "expected": {
+        "ok": false,
+        "reason": "expired"
+      }
+    },
+    {
+      "label": "ya-expirado",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 1900000000001,
+      "expected": {
+        "ok": false,
+        "reason": "expired"
+      }
+    },
+    {
+      "label": "firma-alterada",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1A",
+      "now": 1899999999999,
+      "expected": {
+        "ok": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "label": "orden-alterada",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "ffffffff-ffff-4fff-8fff-ffffffffffff.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 1899999999999,
+      "expected": {
+        "ok": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "label": "exp-alterado",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000001.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 1899999999999,
+      "expected": {
+        "ok": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "label": "otro-secreto",
+      "secret": "otro-secreto-otro-secreto-otro-secreto",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 1899999999999,
+      "expected": {
+        "ok": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "label": "secreto-corto",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 1899999999999,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "no-ascii",
+      "secret": "ññññññññññññññññññññññññññññññññ",
+      "token": "ffffffff-ffff-4fff-8fff-ffffffffffff.1900000000000.8fUKzJvicyJQUTVuwlEb0ZvdZkKmd0rNq2ZW0AGUpxU",
+      "now": 1899999999999,
+      "expected": {
+        "ok": true,
+        "orderId": "ffffffff-ffff-4fff-8fff-ffffffffffff"
+      }
+    },
+    {
+      "label": "exp-de-10-digitos",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1700000000.9Nnb3Dl0oCtZuHl6Uu8PXB6CjfYhWcoXNZcBnYMGurU",
+      "now": 1699999999,
+      "expected": {
+        "ok": true,
+        "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d"
+      }
+    },
+    {
+      "label": "exp-con-ceros-a-la-izquierda",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.0001234567890.E-mKeJZDH0QqToJp_ItwtbU3LSgyUhHTFLvXWGMLSEY",
+      "now": 1000,
+      "expected": {
+        "ok": true,
+        "orderId": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d"
+      }
+    },
+    {
+      "label": "vacio",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "sin-firma",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "orden-en-mayusculas",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0B1C2D3E-4F50-4A6B-8C7D-9E0F1A2B3C4D.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "orden-corta",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "exp-de-9-digitos",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.123456789.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "exp-de-14-digitos",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.12345678901234.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "firma-de-42",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000._j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "firma-de-44",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1kA",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "firma-con-relleno",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1=",
+      "now": 0,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    },
+    {
+      "label": "espacio-final",
+      "secret": "contract-test-secret-contract-test-secret",
+      "token": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d.1900000000000.x_j5pLuwqJF7Udz6jY8w9ndJBTgg-Cr1CJItViCRl1k ",
+      "now": 1899999999999,
+      "expected": {
+        "ok": false,
+        "reason": "format"
+      }
+    }
+  ]
+}

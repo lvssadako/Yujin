@@ -1,0 +1,8 @@
+{
+  "abi": 1,
+  "domain": {
+    "xpLevelMax": 1000000,
+    "levelsGainedMax": 1000000,
+    "elapsedSecMax": 31536000
+  }
+}

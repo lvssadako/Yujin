@@ -1,0 +1,89 @@
+# Verifica los módulos nativos (Rust y Go) y sus contratos en Linux y Windows.
+# Producción corre en Linux y el desarrollo en Windows, así que ambos son obligatorios;
+# macOS no se usa en este proyecto y no se prueba.
+name: Módulos nativos
+
+on:
+  push:
+    branches: [refactor/structure, 'claude/**']
+    paths:
+      - 'native/**'
+      - 'src/native/**'
+      - 'scripts/build-native.js'
+      - 'scripts/generateContractVectors.js'
+      - 'src/constants/levelCurve.js'
+      - 'src/services/economy/levelEconomy.js'
+      - 'src/services/payments/paymentToken.js'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/native.yml'
+  pull_request:
+    branches: [refactor/structure]
+    paths:
+      - 'native/**'
+      - 'src/native/**'
+      - 'scripts/build-native.js'
+      - 'scripts/generateContractVectors.js'
+      - 'src/constants/levelCurve.js'
+      - 'src/services/economy/levelEconomy.js'
+      - 'src/services/payments/paymentToken.js'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/native.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: native/go/go.mod
+
+      - name: Versiones de las herramientas
+        shell: bash
+        run: |
+          node --version
+          pnpm --version
+          cargo --version
+          go version
+          gcc --version
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Compilar módulos nativos
+        run: node scripts/build-native.js build --strict
+
+      - name: Probar vectores, Rust, Go y contratos
+        run: node scripts/build-native.js test --strict
+
+      - name: Suite completa del bot (con los binarios cargados)
+        run: pnpm test

@@ -143,7 +143,11 @@ LCOBOT/
 │   └── default.json            # Configuración base del bot y servidor
 ├── context/                    # Recursos visuales y referencias de contexto
 ├── data/                       # Almacenamiento persistente local (JSON)
-├── docs/                       # Documentación técnica y reportes
+├── docs/                       # Documentación técnica y reportes (ver ARQUITECTURA-HIBRIDA.md)
+├── native/                     # Andamiaje híbrido (fase 0): Rust, Go y contratos; no se carga en producción
+│   ├── contracts/              # Vectores dorados, ABI y esquema SQLite compartidos por JS, Rust y Go
+│   ├── rust/                   # Workspace de Cargo: yujin-core (lógica pura) + yujin-node (N-API)
+│   └── go/                     # Biblioteca C compartida (token de pago HMAC)
 ├── logs/                       # Logs generados por Winston
 ├── src/
 │   ├── index.js                # Punto de entrada principal y Gateway Discord
@@ -169,6 +173,7 @@ LCOBOT/
 │   │   ├── level/              # Servicio de niveles, XP y roles
 │   │   ├── profile/            # Estudio y personalizador de perfiles
 │   │   └── streak/             # Motor de rachas, generador Canvas y personalizador
+│   ├── native/                 # Puente tolerante hacia los módulos nativos (YUJIN_NATIVE=off por defecto)
 │   ├── tools/                  # Herramientas de mantenimiento y backups automáticos
 │   └── utils/                  # Utilidades comunes, seguridad URL, canvas y embeds
 │       └── __tests__/          # Suite de pruebas automatizadas colocalizadas
@@ -220,6 +225,11 @@ Apunta el webhook de Stripe a `PUBLIC_BASE_URL/webhook/stripe` con los eventos `
   ```bash
   pnpm test
   ```
+- **Módulos nativos (opcional, experimental)**: compilar y probar el andamiaje Rust/Go requiere `rustup`, Go y un compilador de C. Sin ellos el bot funciona igual con JavaScript. Ver [`docs/ARQUITECTURA-HIBRIDA.md`](docs/ARQUITECTURA-HIBRIDA.md).
+  ```bash
+  pnpm native:build
+  pnpm native:test
+  ```
 
 ---
 
@@ -243,6 +253,7 @@ El proyecto utiliza el test runner nativo de Node.js (`node --test`), garantizan
 - Monitoreo en tiempo real de hardware de la VM Ubuntu/Linux (`hostMonitor.js`).
 - Extracción, orden y filtrado de incidentes y advertencias (`logReader.js`).
 - Compatibilidad dual completa en comandos Slash (`/`) y Prefijo (`&`).
+- Contratos entre JavaScript, Rust y Go con vectores dorados generados desde la implementación de producción, y esquema SQLite del libro de pagos (`src/native/__tests__/`).
 
 Ejecución de la suite completa:
 ```bash
