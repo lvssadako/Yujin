@@ -60,3 +60,18 @@ test('voz: monedas por minuto escaladas por la actividad, nunca negativas ni may
   assert.equal(E.voiceCoinReward(600, 7, {}), 30);        // la actividad se recorta a 1
   assert.equal(E.voiceCoinReward(30, 1, {}), 1);          // 0.5 min → 1.5 → 1
 });
+
+test('monedas de voz: solo con compañía real y sin estar ensordecido (anti-AFK)', () => {
+  const human = { user: { bot: false } }; const bot = { user: { bot: true } };
+  const room = (...members) => ({ members: new Map(members.map((m, i) => [String(i), m])) });
+  const voice = (over, channel) => ({ voice: { selfDeaf: false, serverDeaf: false, channel, ...over } });
+  assert.equal(E.isVoiceCoinEligible(voice({}, room(human, human))), true);
+  assert.equal(E.isVoiceCoinEligible(voice({}, room(human))), false);               // solo en la sala
+  assert.equal(E.isVoiceCoinEligible(voice({}, room(human, bot))), false);          // un bot no cuenta como compañía
+  assert.equal(E.isVoiceCoinEligible(voice({ selfDeaf: true }, room(human, human))), false);
+  assert.equal(E.isVoiceCoinEligible(voice({ serverDeaf: true }, room(human, human))), false);
+  assert.equal(E.isVoiceCoinEligible(voice({ selfMute: true }, room(human, human))), true); // silenciado pero escuchando
+  assert.equal(E.isVoiceCoinEligible(voice({}, null)), true);                       // al salir no se conoce el canal
+  assert.equal(E.isVoiceCoinEligible({}), true);
+  assert.equal(E.isVoiceCoinEligible(null), true);
+});

@@ -135,7 +135,7 @@ function timeToResetMs(guild, userId, tz) {
 function updateMissionProgress(guild, userId, type, amount = 1) {
   const cfg = readConfig();
   const tz = cfg.timezone || 0;
-  const list = getDaily(guild, userId, tz);
+  getDaily(guild, userId, tz); // asegura que existan las misiones de hoy antes de actualizar su progreso
 
   const store = readStore();
   const gid = guild.id;

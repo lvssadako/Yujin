@@ -40,4 +40,20 @@ function voiceCoinReward(elapsedSec, activityMult, cfg = {}) {
   return Math.max(0, Math.floor(minutes * perMinute * mult));
 }
 
-module.exports = { DEFAULT_LEVEL_UP, DEFAULT_VOICE_COINS_PER_MINUTE, resolveLevelUpConfig, coinsForLevel, levelUpCoinReward, voiceCoinReward };
+/**
+ * Las monedas de voz exigen presencia real: no sordo y con al menos otra persona (no bot) en el canal.
+ * La XP ya se reduce en esos casos, pero con monedas un AFK en una sala vacía sería ingreso gratis.
+ * Si no se conoce el canal (p. ej. al salir) se asume elegible para no quitar el último tramo a nadie.
+ */
+function isVoiceCoinEligible(member) {
+  const voice = member?.voice;
+  if (!voice) return true;
+  if (voice.selfDeaf || voice.serverDeaf) return false;
+  const channel = voice.channel;
+  if (!channel?.members) return true;
+  let humans = 0;
+  for (const m of channel.members.values()) if (!m.user?.bot) humans += 1;
+  return humans >= 2;
+}
+
+module.exports = { isVoiceCoinEligible, DEFAULT_LEVEL_UP, DEFAULT_VOICE_COINS_PER_MINUTE, resolveLevelUpConfig, coinsForLevel, levelUpCoinReward, voiceCoinReward };

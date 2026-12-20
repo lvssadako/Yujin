@@ -11,10 +11,10 @@ process.on('uncaughtException', (err) => {
 process.on('unhandledRejection', (reason, promise) => {
   logger.error('Unhandled Rejection', { reason: reason instanceof Error ? reason.message : reason, stack: reason instanceof Error ? reason.stack : undefined });
 });
-const { Client, Collection, GatewayIntentBits, REST, Routes, Events } = require('discord.js');
+const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
 const { loadAndValidateConfig } = require('./utils/config/loader');
 const { scheduleShopRotation } = require('./utils/badgeShop');
-const { readProfiles, writeProfiles } = require('./utils/profileStore');
+const { readProfiles } = require('./utils/profileStore');
 const { initFonts } = require('./utils/canvasFontLoader');
 
 // Inicializar y registrar fuentes para Canvas

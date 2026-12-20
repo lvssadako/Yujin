@@ -136,7 +136,7 @@ test('barrido: retira solo los roles vencidos y limpia el registro (idempotente)
 test('barrido: miembro que salió o servidor ausente no rompe', async t => {
   const h = harness(); t.after(() => fs.rmSync(h.dir, { recursive: true, force: true }));
   await h.buy('role_vip_color'); h.tick(9 * DAY_MS);
-  const gone = { guilds: { cache: new Map([[G, { members: { fetch: async () => { throw new Error('Unknown Member'); } } }]]) } };
+  const gone = { guilds: { cache: new Map([[G, { members: { fetch: async () => { throw Object.assign(new Error('Unknown Member'), { code: 10007 }); } } }]]) } };
   assert.equal(await sweepExpiredLeases({ store: h.leases, client: gone }), 1);
   await h.buy('role_vip_color'); h.tick(9 * DAY_MS);
   assert.equal(await sweepExpiredLeases({ store: h.leases, client: { guilds: { cache: new Map() } } }), 0);
@@ -231,4 +231,32 @@ test('botones de la tienda fuera de un servidor responden sin lanzar', async () 
   }
   assert.equal(replies.length, 3);
   for (const r of replies) assert.match(r.content, /solo funciona dentro de un servidor/);
+});
+
+test('barrido: un error temporal al consultar al miembro conserva el registro y reintenta después', async t => {
+  const h = harness(); t.after(() => fs.rmSync(h.dir, { recursive: true, force: true }));
+  await h.buy('role_vip_color'); h.tick(9 * DAY_MS);
+  let fail = true; const removed = [];
+  const member = { roles: { cache: new Map([[ROLE, {}]]), remove: async id => removed.push(id) } };
+  const client = { guilds: { cache: new Map([[G, { members: { fetch: async () => { if (fail) throw Object.assign(new Error('rate limited'), { code: 429 }); return member; } } }]]) } };
+  assert.equal(await sweepExpiredLeases({ store: h.leases, client }), 0);
+  assert.ok(h.leases.get(G, U, ROLE), 'el registro sigue ahí');
+  assert.deepEqual(removed, []);
+  fail = false;
+  assert.equal(await sweepExpiredLeases({ store: h.leases, client }), 1);
+  assert.deepEqual(removed, [ROLE]);
+  assert.equal(h.leases.get(G, U, ROLE), null);
+});
+
+test('un solo producto largo no vuelve a avisar en cada vista y el aviso sale una vez', () => {
+  const logger = require('../../../utils/logger');
+  const original = logger.warn; const warnings = [];
+  logger.warn = (msg, meta) => warnings.push([msg, meta]);
+  try {
+    const long = 'z'.repeat(MAX_ITEM_ID_LENGTH + 5);
+    const cfgLong = { xpBoosts: { [long]: { name: 'X', price: 1, multiplier: 2, durationMs: 1000 } } };
+    buildCatalog(cfgLong); buildCatalog(cfgLong); buildCatalog(cfgLong);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0][0], /descartado/);
+  } finally { logger.warn = original; }
 });

@@ -3,3 +3,7 @@ packages:
 
 allowBuilds:
   canvas: true
+
+# ws < 8.23.0 tiene un DoS por memoria (GHSA-37g9-w4hg-h9qr); llega como dependencia indirecta de discord.js.
+overrides:
+  ws: '>=8.23.0 <9'

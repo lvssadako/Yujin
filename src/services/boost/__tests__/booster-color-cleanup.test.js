@@ -76,3 +76,21 @@ test('barrido sin colores configurados no consulta miembros', async () => {
   const guild = { id: 'g', members: { fetch: () => { throw new Error('no debería llamarse'); } } };
   assert.deepEqual(await cleanup.sweepGuild(guild), { checked: 0, cleaned: 0 });
 });
+
+test('runSweep: recorre todos los servidores y suma lo limpiado; un servidor con error no detiene a los demás', async () => {
+  const ex1 = makeMember(makeGuild(), [COLOR_A]); const ex2 = makeMember(makeGuild(), [COLOR_B]);
+  const g1 = { ...makeGuild(), id: 'g1', members: { ...makeGuild().members, fetch: async () => new Map([['1', ex1]]) } };
+  const broken = { ...makeGuild(), id: 'g2', members: { ...makeGuild().members, fetch: async () => { throw new Error('Members didn\'t arrive in time'); } } };
+  const g3 = { ...makeGuild(), id: 'g3', members: { ...makeGuild().members, fetch: async () => new Map([['2', ex2]]) } };
+  ex1.guild = g1; ex2.guild = g3;
+  const client = { guilds: { cache: new Map([['g1', g1], ['g2', broken], ['g3', g3]]) } };
+  assert.deepEqual(await build().runSweep(client), { skipped: false, cleaned: 2 });
+});
+
+test('runSweep: con boosterColorSweep apagado no consulta ningún servidor', async () => {
+  const cleanup = createBoosterColorCleanup({
+    getConfig: () => ({ colors: [{ roleId: COLOR_A }] }), isMemberBooster: () => false, isSweepEnabled: () => false
+  });
+  const client = { guilds: { cache: new Map([['g', { id: 'g', members: { fetch: () => { throw new Error('no debería llamarse'); } } }]]) } };
+  assert.deepEqual(await cleanup.runSweep(client), { skipped: true, cleaned: 0 });
+});

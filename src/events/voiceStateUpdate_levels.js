@@ -7,7 +7,7 @@ const { readConfig } = require('../utils/configCache');
 const { readLevels, writeLevels, ensureUserData, xpToNext } = require('../services/level').levelService;
 const { levelUpAllowedMentions } = require('../utils/levelMentions');
 const { perksFor, withBonus } = require('../services/boost/boosterPerks');
-const { levelUpCoinReward, voiceCoinReward } = require('../services/economy/levelEconomy');
+const { levelUpCoinReward, voiceCoinReward, isVoiceCoinEligible } = require('../services/economy/levelEconomy');
 const { addCoins } = require('../services/economy').economyService;
 
 
@@ -121,7 +121,8 @@ async function awardVoice(guild, userId, member, channelId, sinceMs, untilMs = D
 
   writeLevels(levels);
   // La voz también paga monedas (antes solo daba XP): escalada por la actividad y con el bonus de Booster.
-  const voiceCoins = withBonus(voiceCoinReward(elapsedSec, activityMult, cfg), perksFor(member, cfg).coinBonus);
+  const voiceCoins = isVoiceCoinEligible(member)
+    ? withBonus(voiceCoinReward(elapsedSec, activityMult, cfg), perksFor(member, cfg).coinBonus) : 0;
   const levelCoins = levelsGained > 0 ? levelUpCoinReward(data.level, levelsGained, cfg) : 0;
   if (voiceCoins + levelCoins > 0) addCoins(guild.id, userId, voiceCoins + levelCoins);
   // Mission errors must not replay an interval whose XP/time is already persisted.

@@ -1,11 +1,12 @@
 const { normalizeExternalImageUrl } = require('../../utils/urlSafety');
 const { WALLPAPER_PRESETS } = require('../../constants/profileThemes');
 const { PROFILE_BG_PRODUCT_ID, getProduct, formatPrice } = require('../../constants/paymentCatalog');
-const { getBackgroundAccess, resolveStreakDays, REQUIRED_STREAK_DAYS } = require('./backgroundAccess');
+const { getBackgroundAccess, REQUIRED_STREAK_DAYS } = require('./backgroundAccess');
 
 const lockedMessage = () =>
   `🔒 Los fondos con tu propia imagen requieren ser **Booster**, tener una **racha de ${REQUIRED_STREAK_DAYS}+ días** o comprar el **Pase de Fondo** (${formatPrice(getProduct(PROFILE_BG_PRODUCT_ID))}, pago único) con \`/fondo comprar\`.\n*Los wallpapers de la galería siguen siendo gratis.*`;
 
+const UNKNOWN_MEMBER = 10007;
 const presetUrls = () => new Set(Object.values(WALLPAPER_PRESETS).map(w => w.url));
 
 /**
@@ -13,12 +14,14 @@ const presetUrls = () => new Set(Object.values(WALLPAPER_PRESETS).map(w => w.url
  * Los comandos, botones y el flujo de pagos pasan por aquí; nadie más escribe bgUrl.
  */
 function createProfileBackgroundService(deps) {
-  const { readProfiles, writeProfiles, ensureUser, hasPass, imageService } = deps;
+  const { readProfiles, writeProfiles, ensureUser, hasPass, imageService, streakDaysFor } = deps;
 
+  // `streakDaysFor(guildId, userId, profileUser)` debe devolver la racha ACTUAL (0 si ya se rompió).
   function accessFor(member, profileUser) {
+    const userId = member.id || member.user?.id;
     return getBackgroundAccess({
       member,
-      streakDays: resolveStreakDays(profileUser),
+      streakDays: streakDaysFor(member.guild.id, userId, profileUser),
       hasPass: hasPass(member.guild.id, member.id || member.user?.id)
     });
   }
@@ -72,7 +75,10 @@ function createProfileBackgroundService(deps) {
     const profiles = readProfiles();
     const user = ensureUser(profiles, guild.id, userId);
     if (!user.bgUrl || presetUrls().has(user.bgUrl)) return { changed: false };
-    const member = await guild.members.fetch(userId).catch(() => null);
+    // Solo "Unknown Member" (10007) significa que salió del servidor; un error temporal no debe quitarle el fondo.
+    let member = null;
+    try { member = await guild.members.fetch(userId); }
+    catch (error) { if (error?.code !== UNKNOWN_MEMBER) return { changed: false, deferred: true }; }
     const access = member ? accessFor(member, user) : { allowed: false };
     if (access.allowed) return { changed: false };
     user.bgUrl = '';
@@ -84,6 +90,17 @@ function createProfileBackgroundService(deps) {
   return { getAccess, setPreset, setCustomUrl, validateUrl, enforceAccess, accessFor };
 }
 
+/**
+ * Racha actual de verdad: el contador guardado no se reinicia hasta que el usuario vuelve a escribir,
+ * así que se exige actividad de ayer u hoy (misma regla que el aviso de racha en peligro).
+ */
+function liveStreakDays(guildId, userId) {
+  const { getUserStreakStatus } = require('../streak/streakService');
+  const status = getUserStreakStatus(guildId, userId, { includeInventory: false });
+  if (status.streakDisabled || !(status.daysSinceActive <= 1)) return 0;
+  return Number(status.streakDays) || 0;
+}
+
 let singleton = null;
 function getProfileBackgroundService() {
   if (!singleton) {
@@ -92,6 +109,7 @@ function getProfileBackgroundService() {
       readProfiles: profileStore.readProfiles,
       writeProfiles: profileStore.writeProfiles,
       ensureUser: profileStore.ensureUser,
+      streakDaysFor: liveStreakDays,
       hasPass: (guildId, userId) => require('../payments/paymentsService').getStore().hasEntitlement(guildId, userId, PROFILE_BG_PRODUCT_ID),
       imageService: require('../image/imageService')
     });
@@ -99,4 +117,4 @@ function getProfileBackgroundService() {
   return singleton;
 }
 
-module.exports = { createProfileBackgroundService, getProfileBackgroundService, lockedMessage };
+module.exports = { createProfileBackgroundService, getProfileBackgroundService, lockedMessage, liveStreakDays };

@@ -3,14 +3,12 @@ const {
   TextInputBuilder,
   TextInputStyle,
   ActionRowBuilder,
-  StringSelectMenuBuilder,
-  EmbedBuilder
+  StringSelectMenuBuilder
 } = require('discord.js');
 const { readProfiles, writeProfiles, ensureUser } = require('../../utils/profileStore');
 const { getProfileBackgroundService, lockedMessage } = require('./profileBackgroundService');
-const { THEME_PRESETS, WALLPAPER_PRESETS } = require('../../constants/profileThemes');
+const { THEME_PRESETS } = require('../../constants/profileThemes');
 const { buildCustomizationPanel } = require('../../commands/profile/profileset');
-const logger = require('../../utils/logger');
 
 async function handleProfileInteraction(interaction) {
   const guildId = interaction.guildId;

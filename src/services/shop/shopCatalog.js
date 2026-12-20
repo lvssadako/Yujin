@@ -32,6 +32,7 @@ const PROTECTED_DEFAULTS = {
 };
 
 const MAX_ITEM_ID_LENGTH = 91;
+const warnedLongIds = new Set(); // un aviso por id, no uno por cada vista de la tienda
 const num = (v, fallback = 0) => (Number.isFinite(Number(v)) ? Number(v) : fallback);
 
 function buildCatalog(cfg = {}) {
@@ -62,7 +63,17 @@ function buildCatalog(cfg = {}) {
   // ids duplicados (config + integrados): gana el primero
   // Los botones usan custom_id = "shop_buy_" + id y Discord admite 100 caracteres: ids más largos no se podrían comprar.
   const seen = new Set();
-  return catalog.filter(item => item.id && String(item.id).length <= MAX_ITEM_ID_LENGTH && !seen.has(item.id) && seen.add(item.id));
+  return catalog.filter(item => {
+    if (!item.id) return false;
+    if (String(item.id).length > MAX_ITEM_ID_LENGTH) {
+      if (!warnedLongIds.has(item.id)) {
+        warnedLongIds.add(item.id);
+        require('../../utils/logger').warn(`[shop] Producto descartado: su id supera ${MAX_ITEM_ID_LENGTH} caracteres`, { id: String(item.id).slice(0, 40) + '…' });
+      }
+      return false;
+    }
+    return !seen.has(item.id) && seen.add(item.id);
+  });
 }
 
 function filterByCategory(catalog, category) {

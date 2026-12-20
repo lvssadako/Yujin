@@ -1,4 +1,3 @@
-const { COLORS } = require("./ui");
 const COMMAND_MAP = {
   // Panel de Desarrollo y Owner (Exclusivo)
   dev: 'dev',

@@ -60,3 +60,37 @@ test('installCoinRewriter envuelve una sola vez y respeta el emoji en cada enví
   assert.equal(sent[0], `gana ${CUSTOM}`);
   assert.equal(sent[1].content, `paga ${CUSTOM}`);
 });
+
+test('contra las clases reales de discord.js: se parchea una sola vez y los envíos reescriben 🪙', async () => {
+  const discord = require('discord.js');
+  const first = coin.installCoinRewriter(discord);
+  assert.ok(first >= 10, `métodos parcheados: ${first}`);
+  assert.equal(coin.installCoinRewriter(discord), 0);
+  for (const [cls, method] of [['TextChannel', 'send'], ['User', 'send'], ['Message', 'reply'], ['CommandInteraction', 'reply'], ['MessageComponentInteraction', 'update']]) {
+    let proto = discord[cls].prototype;
+    while (proto && !Object.prototype.hasOwnProperty.call(proto, method)) proto = Object.getPrototypeOf(proto);
+    assert.equal(typeof proto[method], 'function', `${cls}.${method}`);
+    assert.ok(proto[method][Symbol.for('yujin.coinRewriter')], `${cls}.${method} parcheado`);
+  }
+  // el contenido y los embeds se reescriben con el emoji propio al pasar por el contenedor
+  coin.setConfigReaderForTests(() => ({ coinEmoji: CUSTOM }));
+  const out = coin.rewriteCoins({ content: 'gana 🪙', embeds: [new discord.EmbedBuilder().setDescription('saldo 🪙')] });
+  assert.equal(out.content, `gana ${CUSTOM}`);
+  assert.equal(out.embeds[0].toJSON().description, `saldo ${CUSTOM}`);
+});
+
+test('el reescritor devuelve una copia del embed y no modifica el original (se puede reenviar tras restablecer)', () => {
+  const original = new EmbedBuilder().setDescription('saldo 🪙');
+  const out = coin.rewriteCoins({ embeds: [original] }, CUSTOM);
+  assert.notEqual(out.embeds[0], original);
+  assert.equal(out.embeds[0].toJSON().description, `saldo ${CUSTOM}`);
+  assert.equal(original.toJSON().description, 'saldo 🪙');
+  assert.equal(coin.rewriteCoins({ embeds: [original] }, '🪙').embeds[0], original);
+});
+
+test('GuildMember.edit (datos de miembro, no de mensaje) ya no se envuelve', () => {
+  const discord = require('discord.js');
+  coin.installCoinRewriter(discord);
+  assert.ok(!discord.GuildMember.prototype.edit[Symbol.for('yujin.coinRewriter')]);
+  assert.ok(discord.GuildMember.prototype.send[Symbol.for('yujin.coinRewriter')]);
+});

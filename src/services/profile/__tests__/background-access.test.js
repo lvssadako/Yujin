@@ -36,6 +36,7 @@ function harness({ pass = false } = {}) {
     writeProfiles: () => { calls.writes += 1; },
     ensureUser: (p, g, u) => ((p.users[g] ||= {})[u] ||= { bgUrl: '', streakDays: 0 }),
     hasPass: () => pass,
+    streakDaysFor: (g, u, profileUser) => resolveStreakDays(profileUser),
     imageService: {
       saveUserProfileBackground: async (g, u, url) => { calls.save.push(url); return { ok: true, size: 2048 }; },
       deleteUserProfileBackground: async () => { calls.del += 1; }
@@ -79,4 +80,38 @@ test('enforceAccess retira el fondo propio si ya no hay acceso y respeta presets
   assert.equal(user.bgUrl, '');
   user.bgUrl = Object.values(WALLPAPER_PRESETS)[0].url;
   assert.deepEqual(await h.service.enforceAccess(guild, '222222'), { changed: false });
+});
+
+test('enforceAccess: un error temporal al consultar al miembro NO retira el fondo; "salió del servidor" sí', async () => {
+  const h = harness();
+  const user = (h.profiles.users['111111111'] ||= {})['222222222'] = { bgUrl: 'https://example.com/mio.png', streakDays: 0 };
+  const transient = { id: '111111111', members: { fetch: async () => { throw Object.assign(new Error('timeout'), { code: 429 }); } } };
+  assert.deepEqual(await h.service.enforceAccess(transient, '222222222'), { changed: false, deferred: true });
+  assert.equal(user.bgUrl, 'https://example.com/mio.png');
+  const left = { id: '111111111', members: { fetch: async () => { throw Object.assign(new Error('Unknown Member'), { code: 10007 }); } } };
+  assert.deepEqual(await h.service.enforceAccess(left, '222222222'), { changed: true });
+  assert.equal(user.bgUrl, '');
+});
+
+test('liveStreakDays: una racha guardada pero rota (sin actividad ayer ni hoy) no cuenta', () => {
+  const { liveStreakDays } = require('../profileBackgroundService');
+  const profileStore = require('../../../utils/profileStore');
+  const streak = require('../../streak/streakService');
+  const g = `9${Date.now()}1`; const u = `9${Date.now()}2`;
+  const profiles = profileStore.readProfiles();
+  const user = profileStore.ensureUser(profiles, g, u);
+  user.streakDays = 400;
+  profileStore.writeProfiles(profiles);
+  const today = streak.getUserStreakStatus(g, u, { includeInventory: false }).today;
+  const setLast = day => { const p = profileStore.readProfiles(); profileStore.ensureUser(p, g, u).lastActiveDay = day; profileStore.writeProfiles(p); };
+  setLast(today - 40);
+  assert.equal(liveStreakDays(g, u), 0);
+  setLast(today - 2);
+  assert.equal(liveStreakDays(g, u), 0);
+  setLast(today - 1);
+  assert.equal(liveStreakDays(g, u), 400);
+  setLast(today);
+  assert.equal(liveStreakDays(g, u), 400);
+  const p = profileStore.readProfiles(); profileStore.ensureUser(p, g, u).streakDisabled = true; profileStore.writeProfiles(p);
+  assert.equal(liveStreakDays(g, u), 0);
 });

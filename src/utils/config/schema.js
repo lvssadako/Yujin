@@ -12,6 +12,7 @@ const ConfigSchema = z.object({
   botLogChannelId: z.string().regex(/^\d+$/).optional(),
   statusRoleId: z.string().regex(/^\d+$/).optional(),
   coinEmoji: z.string().max(64).optional(),
+  boosterColorSweep: z.boolean().optional(),
   levelUpCoins: z.object({
     base: z.number().min(0).max(100000).optional(),
     perLevel: z.number().min(0).max(10000).optional(),

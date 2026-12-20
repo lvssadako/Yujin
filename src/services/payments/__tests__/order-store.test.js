@@ -119,3 +119,18 @@ test('un archivo corrupto bloquea en lugar de recrearse vacío', t => {
   fs.writeFileSync(store.filePath, '{ corrupto');
   assert.throws(() => store.hasEntitlement(G, U, PROFILE_BG_PRODUCT_ID));
 });
+
+test('una orden sin sesión a punto de vencer se reemplaza; con sesión abierta se conserva', t => {
+  const { store, tick } = fixture(t);
+  const first = store.ensurePendingOrder({ guildId: G, userId: U, product });
+  tick(ORDER_TTL_MS - 60 * 1000); // queda 1 minuto
+  const second = store.ensurePendingOrder({ guildId: G, userId: U, product });
+  assert.equal(second.status, 'created');
+  assert.notEqual(second.order.id, first.order.id);
+  assert.equal(store.getOrder(first.order.id).status, 'expired');
+  store.attachSession(second.order.id, 'cs_test_abc');
+  tick(ORDER_TTL_MS - 2 * 60 * 1000);
+  const third = store.ensurePendingOrder({ guildId: G, userId: U, product });
+  assert.equal(third.status, 'pending'); // ya tiene sesión de pago: puede estar pagando ahora mismo
+  assert.equal(third.order.id, second.order.id);
+});

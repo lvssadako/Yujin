@@ -156,7 +156,7 @@ async function handlePresenceUpdate(_old, pres, deps = {}) {
 let stopSync = null;
 
 function stopPresenceStatusRoles() {
-  for (const [key, timeout] of pendingRemove.entries()) {
+  for (const timeout of pendingRemove.values()) {
     clearTimeout(timeout);
   }
   pendingRemove.clear();

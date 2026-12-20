@@ -1,8 +1,6 @@
 const { createEmbed } = require('../../utils/ui');
-const logger = require('../../utils/logger');
-const { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, ModalBuilder, TextInputBuilder, TextInputStyle } = require('discord.js');
+const { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const { readProfiles, writeProfiles, ensureUser } = require('../../utils/profileStore');
-const { normalizeExternalImageUrl } = require('../../utils/urlSafety');
 const { THEME_PRESETS, WALLPAPER_PRESETS } = require('../../constants/profileThemes');
 const { getProfileBackgroundService, lockedMessage } = require('../../services/profile/profileBackgroundService');
 const { REQUIRED_STREAK_DAYS } = require('../../services/profile/backgroundAccess');

@@ -6,6 +6,7 @@ const { withLock } = require('../economy/economyLock');
 const ID_RE = /^\d{5,25}$/;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SWEEP_INTERVAL_MS = 60 * 60 * 1000;
+const UNKNOWN_MEMBER = 10007;
 const keyOf = (g, u, r) => `${g}:${u}:${r}`;
 
 /**
@@ -67,7 +68,12 @@ async function sweepExpiredLeases({ store, client, logger = { warn() {}, info() 
     try {
       const guild = client.guilds.cache.get(lease.guildId);
       if (!guild) continue; // el bot no está en ese servidor ahora: se reintenta luego
-      const member = await guild.members.fetch(lease.userId).catch(() => null);
+      // Solo "Unknown Member" (10007) significa que salió; un error temporal conserva el registro para reintentar.
+      let member = null;
+      try { member = await guild.members.fetch(lease.userId); }
+      catch (error) {
+        if (error?.code !== UNKNOWN_MEMBER) { logger.warn('[shop] No se pudo consultar al miembro; se reintenta', { roleId: lease.roleId, error: error?.message }); continue; }
+      }
       if (member?.roles.cache.has(lease.roleId)) await member.roles.remove(lease.roleId, 'Venció el rol comprado en la tienda');
       store.remove(lease);
       removed += 1;

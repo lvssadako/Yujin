@@ -6,7 +6,7 @@ const SWEEP_INTERVAL_MS = 12 * 60 * 60 * 1000;
  * Quita los roles de color de Booster a quien ya no es booster.
  * Las dependencias se inyectan para poder probarlo sin disco ni Discord.
  */
-function createBoosterColorCleanup({ getConfig, isMemberBooster, logger = { warn() {}, info() {} } }) {
+function createBoosterColorCleanup({ getConfig, isMemberBooster, isSweepEnabled = () => true, logger = { warn() {}, info() {} } }) {
   function colorRoleIds(guildId) {
     return new Set((getConfig(guildId).colors || []).map(c => c.roleId).filter(Boolean));
   }
@@ -60,20 +60,26 @@ function createBoosterColorCleanup({ getConfig, isMemberBooster, logger = { warn
     return { checked, cleaned };
   }
 
+  /** Un barrido de todos los servidores. Se puede apagar con `boosterColorSweep: false` en la configuración. */
+  async function runSweep(client) {
+    if (!isSweepEnabled()) return { skipped: true, cleaned: 0 };
+    let cleaned = 0;
+    for (const guild of client.guilds.cache.values()) {
+      try { cleaned += (await sweepGuild(guild)).cleaned; }
+      catch (e) { logger.warn('[boosterColors] Barrido fallido', { guildId: guild.id, error: e?.message }); }
+    }
+    return { skipped: false, cleaned };
+  }
+
   function startSweeper(client, intervalMs = SWEEP_INTERVAL_MS) {
-    const run = async () => {
-      for (const guild of client.guilds.cache.values()) {
-        try { await sweepGuild(guild); }
-        catch (e) { logger.warn('[boosterColors] Barrido fallido', { guildId: guild.id, error: e?.message }); }
-      }
-    };
+    const run = () => runSweep(client).catch(() => {});
     run();
     const timer = setInterval(run, intervalMs);
     timer.unref?.();
     return () => clearInterval(timer);
   }
 
-  return { revokeIfNotBooster, handleMemberUpdate, sweepGuild, startSweeper };
+  return { revokeIfNotBooster, handleMemberUpdate, sweepGuild, runSweep, startSweeper };
 }
 
 module.exports = { createBoosterColorCleanup, SWEEP_INTERVAL_MS };

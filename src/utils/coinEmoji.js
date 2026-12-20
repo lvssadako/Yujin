@@ -49,8 +49,8 @@ function rewriteEmbedData(data, emoji) {
 
 function rewriteEmbed(embed, emoji) {
   if (embed && typeof embed.toJSON === 'function' && embed.data) {
-    embed.data = rewriteEmbedData(embed.data, emoji); // EmbedBuilder: se actualiza en sitio
-    return embed;
+    // EmbedBuilder: se devuelve una copia; el original no se toca (puede reutilizarse y reenviarse más tarde).
+    return new embed.constructor(rewriteEmbedData(embed.data, emoji));
   }
   return rewriteEmbedData(embed, emoji);
 }
@@ -69,7 +69,7 @@ function rewriteCoins(payload, emoji = getCoinEmoji()) {
 }
 
 const METHODS = {
-  User: ['send'], GuildMember: ['send', 'edit'], DMChannel: ['send'], ThreadChannel: ['send'],
+  User: ['send'], GuildMember: ['send'], DMChannel: ['send'], ThreadChannel: ['send'],
   TextChannel: ['send'], NewsChannel: ['send'], VoiceChannel: ['send'], StageChannel: ['send'],
   Message: ['reply', 'edit'],
   CommandInteraction: ['reply', 'editReply', 'followUp'],

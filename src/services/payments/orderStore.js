@@ -5,6 +5,7 @@ const { readJsonSafe, writeJsonAtomic } = require('../../utils/jsonStore');
 const { withLock } = require('../economy/economyLock');
 
 const ORDER_TTL_MS = 30 * 60 * 1000;
+const MIN_REUSE_MS = 5 * 60 * 1000; // una orden sin sesión de pago a punto de vencer se reemplaza
 const EVENT_RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
 const MAX_EVENTS = 5000;
 const ID_RE = /^\d{5,25}$/;
@@ -89,7 +90,8 @@ function createOrderStore(options = {}) {
       }
       const existing = Object.values(state.orders).find(o =>
         o.status === 'pending' && o.guildId === guildId && o.userId === userId && o.productId === product.id);
-      if (existing) return { status: 'pending', order: existing };
+      if (existing && !existing.sessionId && existing.expiresAt - t < MIN_REUSE_MS) existing.status = 'expired';
+      else if (existing) return { status: 'pending', order: existing };
       const order = {
         id: crypto.randomUUID(), guildId, userId, productId: product.id, key,
         amountCents: product.amountCents, currency: product.currency,
@@ -198,4 +200,4 @@ function createOrderStore(options = {}) {
   };
 }
 
-module.exports = { createOrderStore, ORDER_TTL_MS };
+module.exports = { createOrderStore, ORDER_TTL_MS, MIN_REUSE_MS };
