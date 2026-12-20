@@ -107,7 +107,9 @@ Sin `--strict` un compilador ausente se avisa y se omite (el bot sigue con JS). 
 
 `go test` no detecta cambios en los vectores (viven fuera del módulo); `pnpm native:test` usa `-count=1` por eso.
 
-Las compilaciones de Windows **no se pueden comprobar desde el entorno de desarrollo en la nube**: se verifican en el CI (`.github/workflows/native.yml`, `windows-latest`). Hasta que ese flujo esté en verde, Windows se considera no verificado.
+Las compilaciones de Windows **no se pueden comprobar desde el entorno de desarrollo en la nube** (Linux): se verifican en el CI (`.github/workflows/native.yml`, `windows-latest`). En la última ejecución ese flujo compiló Rust (MSVC) y Go (cgo con MinGW-w64 GCC 15.2), pasó `cargo test`, `go test`, las 17 pruebas de contrato sin omitir ninguna y la suite completa (554 pruebas). Eso demuestra que el andamiaje funciona en Windows con las herramientas del runner; en cada equipo de desarrollo sigue haciendo falta tener instaladas las herramientas de la tabla anterior.
+
+Nota de Windows: Git puede entregar los archivos con saltos de línea CRLF. Las comprobaciones de los vectores los normalizan antes de comparar.
 
 ## 8. Despliegue (pendiente de decidir en la fase 1)
 
@@ -122,7 +124,7 @@ Hoy producción no necesita nada de esto: `buildRelease` no copia `native/` y ni
 
 | Riesgo | Mitigación |
 | --- | --- |
-| cgo y el compilador de C en Windows (MinGW) | CI en Windows obligatorio; carga tolerante; alternativa de proceso aparte para Go |
+| cgo y el compilador de C en Windows (MinGW) | CI en Windows obligatorio (verde en la fase 0); carga tolerante; alternativa de proceso aparte para Go |
 | Coste por llamada de Go en proceso (≈ 66 µs medido) | solo trabajo grueso en proceso; borde de red como proceso aparte |
 | Diferencias de redondeo entre V8 y Rust/Go | vectores + barrido completo del dominio; dominio acotado; JS fuera de él |
 | Binarios distintos por plataforma y dependencia de `koffi` | `koffi` opcional con binarios precompilados; ABI versionado; JS como respaldo |
@@ -132,6 +134,6 @@ Hoy producción no necesita nada de esto: `buildRelease` no copia `native/` y ni
 
 ## 11. Qué no está verificado todavía
 
-- Compilación y carga en **Windows** (solo CI) y en la **VM de Azure**.
+- Compilación y carga en la **VM de Azure** y en el equipo de desarrollo concreto con Windows (el CI de `windows-latest` sí está en verde).
 - Rendimiento real de las piezas grandes (render, imágenes): la fase 0 solo midió funciones pequeñas.
 - Despliegue de binarios en producción (sección 8).
