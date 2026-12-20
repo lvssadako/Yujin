@@ -1,0 +1,1607 @@
+{
+  "contract": "levelUpCoinReward",
+  "abi": 1,
+  "domain": "newLevel: entero seguro; levelsGained: entero 0..1000000; config ya resuelta (enteros dentro de los topes de resolveLevelUpConfig)",
+  "cases": [
+    {
+      "newLevel": -3,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 100
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 200
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 500
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5000
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 100
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 200
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 500
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5000
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 110
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 210
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 510
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5010
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 150
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 290
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 650
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5150
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 200
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 390
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 900
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5550
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 1000
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 2000
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5000
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 41800
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 1000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 2000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 42200
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 0,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 1,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 1000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 2,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 2000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 5,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 5000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 50,
+      "config": {
+        "base": 100,
+        "perLevel": 10,
+        "max": 1000
+      },
+      "expected": 50000
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 0,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 1,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 2,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 5,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 50,
+      "config": {
+        "base": 0,
+        "perLevel": 0,
+        "max": 0
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 50
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 100
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 250
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 2500
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 50
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 100
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 250
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 2500
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 55
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 105
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 255
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 2505
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 60
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 120
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 295
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 2545
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 60
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 120
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 300
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 2595
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 60
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 120
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 300
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 3000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 60
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 120
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 300
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 3000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 0,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 1,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 60
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 2,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 120
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 5,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 300
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 50,
+      "config": {
+        "base": 50,
+        "perLevel": 5,
+        "max": 60
+      },
+      "expected": 3000
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 100000
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 200000
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 500000
+    },
+    {
+      "newLevel": -3,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5000000
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 100000
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 200000
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 500000
+    },
+    {
+      "newLevel": 0,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5000000
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 110000
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 210000
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 510000
+    },
+    {
+      "newLevel": 1,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5010000
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 150000
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 290000
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 650000
+    },
+    {
+      "newLevel": 5,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5150000
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 200000
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 390000
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 900000
+    },
+    {
+      "newLevel": 10,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5550000
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 1000000
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 2000000
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5000000
+    },
+    {
+      "newLevel": 99,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 41800000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 1000000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 2000000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5000000
+    },
+    {
+      "newLevel": 100,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 42200000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 0,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 0
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 1,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 1000000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 2,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 2000000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 5,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 5000000
+    },
+    {
+      "newLevel": 1000,
+      "levelsGained": 50,
+      "config": {
+        "base": 100000,
+        "perLevel": 10000,
+        "max": 1000000
+      },
+      "expected": 50000000
+    }
+  ]
+}
