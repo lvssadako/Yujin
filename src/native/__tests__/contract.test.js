@@ -37,7 +37,8 @@ test('los vectores del contrato coinciden con la implementación JS de producci�
   for (const [name, data] of Object.entries(buildVectors())) {
     const file = targetPath(name);
     assert.ok(fs.existsSync(file), `falta ${file}; ejecuta: node scripts/generateContractVectors.js`);
-    assert.equal(fs.readFileSync(file, 'utf8'), serialize(data), `${name} está desactualizado; ejecuta: node scripts/generateContractVectors.js`);
+    // En Windows Git puede entregar los archivos con CRLF; el contenido es el mismo.
+    assert.equal(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), serialize(data), `${name} está desactualizado; ejecuta: node scripts/generateContractVectors.js`);
   }
 });
 

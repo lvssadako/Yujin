@@ -209,7 +209,8 @@ function main(argv) {
     const file = targetPath(name);
     const next = serialize(data);
     if (check) {
-      const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+      // En Windows Git puede entregar los archivos con CRLF; el contenido es el mismo.
+      const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : null;
       if (current !== next) { stale += 1; console.error(`Desactualizado: ${path.relative(ROOT, file)}`); }
     } else {
       fs.mkdirSync(path.dirname(file), { recursive: true });
